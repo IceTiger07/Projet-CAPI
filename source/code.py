@@ -42,7 +42,7 @@ def vote_cache(liste_joueurs):
 
 def reinit_vote(liste_joueurs,liste_vote):
     for joueur in liste_joueurs:
-        joueur.setVote(" ")
+        joueur.vote = " "
     liste_vote.clear()
 
 def recup_vote(liste_joueurs,liste_vote):
