@@ -51,8 +51,10 @@ def recup_vote(liste_joueurs,liste_vote):
     return liste_vote
 
 def revelation_vote(liste_vote):
+    print("Revelation des votes: ")
     for resultat in liste_vote:
         print(resultat)
+    print("Fin de la revelation des votes")
     
 # retourne un entier : -1 si on revote, x si on a une valeur retenue où x est la valeur retenue
 def validation_vote(liste_vote,regle,tour):
