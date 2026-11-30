@@ -1,20 +1,54 @@
+"""
+@file
+@brief Code source du projet CAPI.
+
+Code source permettant de générer des paries de poker planning.
+"""
 import json
 
 liste_cartes = ["0", "1/2", "1", "2", "3", "5", "8", "13", "20", "40", "100", "?", "café"]
 
 class Joueur:
+    """
+    @class Joueur
+    @brief Une classe représentant un joueur.
 
+    L'objet joueur sera représenter par son pseudo et son vote lors de la partie de jeu.
+    """
     def __init__(self, pseudo, vote):
+        """
+        @brief Constructeur de Joueur.
+
+        @param pseudo: Le pseudo du joueur.
+        @param vote: Le vote du joueur.
+        """
         self.pseudo = pseudo
         self.vote = vote
 
     def getPseudo(self):
+        """
+        @brief Un getter de l'attribut pseudo.
+
+        @return: Retourne l'attribut pseudo.
+        """
         return self.pseudo
 
     def getVote(self):
+        """
+        @brief Un getter de l'attribut vote.
+
+        @return: Retourne l'attribut vote.
+        """
         return self.vote
 
     def setVote(self, newVote):
+        """
+        @brief Un setter de l'attribut vote.
+
+        Vérifie si le nouveau vote est valide et met à jour l'attribut vote.
+
+        @param newVote: La nouvelle valeur du vote.
+        """
         if newVote not in liste_cartes:
             raise Exception("Vote invalide !")
         else :
