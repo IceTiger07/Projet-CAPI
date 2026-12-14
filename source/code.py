@@ -81,6 +81,13 @@ def charger_fichier_json(chemin_fichier):
             print(ligne["titre"])
 
 def vote_cache(liste_joueurs):
+    """
+    @brief Un setter pour les votes des joueurs.
+    
+    Chacun leur tour, les joueurs mettent leur vote et cette valeur sera stocker dans leur attribut vote. 
+
+    @param liste_joueurs: La liste des joueurs de la partie en cours.
+    """
     for joueur in liste_joueurs:
         messageSaisi = "Joueur " + joueur.getPseudo() + ", saississez votre vote : "
         saisirVote = str(input(messageSaisi))
