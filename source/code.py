@@ -107,6 +107,16 @@ def reinit_vote(liste_joueurs,liste_votes):
     liste_votes.clear()
 
 def recup_vote(liste_joueurs,liste_votes):
+    """
+    @brief Récupère les votes des joueurs.
+
+    Récupère la valeur de l'attribut vote de chaque objet joueur pour les mettre dans une liste de votes.
+
+    @param liste_joueurs: La liste des joueurs de la partie en cours.
+    @param liste_votes: Une liste vide pour stocker les votes des joueurs.
+
+    @return: Retourne la liste de votes remplie.
+    """
     for resultat in liste_joueurs:
         liste_votes.append(resultat.getVote())
     return liste_votes
