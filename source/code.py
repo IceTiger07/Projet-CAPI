@@ -69,6 +69,11 @@ def configuration(liste_joueurs):
         liste_joueurs.append(Joueur(saisirPseudo," "))
 
 def charger_fichier_json(chemin_fichier):
+    """
+    @brief Charge un fichier json mis en paramètre.
+
+    @param chemin_fichier: Le chemin du fichier json à charger.
+    """
     with open(chemin_fichier, 'r', encoding='utf-8') as exemple:
         contenu = json.load(exemple)
     for ligne in contenu["fonctionnalites"]:
