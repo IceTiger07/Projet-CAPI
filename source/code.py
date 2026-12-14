@@ -149,4 +149,6 @@ if __name__ == "__main__":
     charger_fichier_json()
     print(liste_joueurs[0].getPseudo())
     regle = str(input("Saississez la règle (strict ou moyenne): "))
+    while regle != "strict" and regle != "moyenne":
+        regle = str(input("Saisie incorrecte ! Veuillez ressaisir la règle correctement (strict ou moyenne): "))
     print(moteur_de_jeu(liste_joueurs,regle))
