@@ -56,6 +56,13 @@ class Joueur:
 
 
 def configuration(liste_joueurs):
+    """
+    @brief Configure le nombre de joueurs pour la partie en création.
+
+    Demande le nombre de joueurs participants puis chacun leur tour, ils écrivent leur pseudo.
+
+    @param liste_joueurs: Une liste vide pour stocker les joueurs.
+    """
     nombre_joueurs = int(input("Saisir le nombre de joueur : "))
     for i in range(nombre_joueurs):
         saisirPseudo = input("Saisissez votre pseudo : ")
