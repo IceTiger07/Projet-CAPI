@@ -93,72 +93,80 @@ def vote_cache(liste_joueurs):
         saisirVote = str(input(messageSaisi))
         joueur.setVote(saisirVote)
 
-def reinit_vote(liste_joueurs,liste_vote):
+def reinit_vote(liste_joueurs,liste_votes):
+    """
+    @brief Réinitialise les votes en vue d'un second tour.
+
+    L'attribut vote de chaque joueur de la partie initialiser à vide et la liste des votes est vidée.
+
+    @param liste_joueurs: La liste des joueurs de la partie en cours.
+    @param liste_votes: La liste des votes des joueurs de la partie en cours.
+    """
     for joueur in liste_joueurs:
         joueur.vote = " "
-    liste_vote.clear()
+    liste_votes.clear()
 
-def recup_vote(liste_joueurs,liste_vote):
+def recup_vote(liste_joueurs,liste_votes):
     for resultat in liste_joueurs:
-        liste_vote.append(resultat.getVote())
-    return liste_vote
+        liste_votes.append(resultat.getVote())
+    return liste_votes
 
-def revelation_vote(liste_vote):
+def revelation_vote(liste_votes):
     print("Revelation des votes: ")
-    for resultat in liste_vote:
+    for resultat in liste_votes:
         print(resultat)
     print("Fin de la revelation des votes")
     
 # retourne un entier : -1 si on revote, x si on a une valeur retenue où x est la valeur retenue
-def validation_vote(liste_vote,regle,tour):
+def validation_vote(liste_votes,regle,tour):
     match regle:
         case "strict":
-            compareVote = liste_vote[0]
-            for i in range (1, len(liste_vote)):
-                if compareVote != liste_vote[i]:
+            compareVote = liste_votes[0]
+            for i in range (1, len(liste_votes)):
+                if compareVote != liste_votes[i]:
                     return -1
             return int(compareVote)
         case "moyenne":
             if tour == 1:
-                compareVote = liste_vote[0]
-                for i in range (1, len(liste_vote)):
-                    if compareVote != liste_vote[i]:
+                compareVote = liste_votes[0]
+                for i in range (1, len(liste_votes)):
+                    if compareVote != liste_votes[i]:
                         return -1
                 return int(compareVote)
             elif tour == 2:
-                resultat = calcul_moyenne(liste_vote)
+                resultat = calcul_moyenne(liste_votes)
                 return resultat
                 
-def calcul_moyenne(liste_vote):
-    nb_vote = len(liste_vote)
+def calcul_moyenne(liste_votes):
+    nb_vote = len(liste_votes)
     resultat = 0
     for i in range (nb_vote):
-        resultat += int(liste_vote[i])
+        resultat += int(liste_votes[i])
     resultat = resultat/nb_vote
     if str(resultat) in liste_cartes:
         return resultat
     else :
-        liste_vote.sort()
+        liste_votes.sort()
         if nb_vote%2 == 1:
             index = int((nb_vote/2)-0.5)
-            return int(liste_vote[index])
+            return int(liste_votes[index])
         if nb_vote%2 == 0:
             index = int(((nb_vote-1)/2 + (nb_vote+1)/2)/ 2)
-            return int(liste_vote[index])
+            return int(liste_votes[index])
 
 def moteur_de_jeu(liste_joueurs,regle):
     resultat = 0
-    liste_vote = []
+    liste_votes = []
     for i in range(1,3):
         vote_cache(liste_joueurs)
-        recup_vote(liste_joueurs,liste_vote)
-        revelation_vote(liste_vote)
-        resultat = validation_vote(liste_vote,regle,i)
+        recup_vote(liste_joueurs,liste_votes)
+        revelation_vote(liste_votes)
+        resultat = validation_vote(liste_votes,regle,i)
         if resultat != -1 and i == 1:
             return resultat
         elif i == 2:
             break
-        reinit_vote(liste_joueurs,liste_vote)
+        reinit_vote(liste_joueurs,liste_votes)
         regle = "moyenne"
     return resultat
 
