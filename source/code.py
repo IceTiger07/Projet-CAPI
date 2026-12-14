@@ -61,8 +61,8 @@ def configuration(liste_joueurs):
         saisirPseudo = input("Saisissez votre pseudo : ")
         liste_joueurs.append(Joueur(saisirPseudo," "))
 
-def charger_fichier_json():
-    with open('exemples/exemple_bibliothèque.json', 'r', encoding='utf-8') as exemple:
+def charger_fichier_json(chemin_fichier):
+    with open(chemin_fichier, 'r', encoding='utf-8') as exemple:
         contenu = json.load(exemple)
     for ligne in contenu["fonctionnalites"]:
         if ligne["id"] == "F1":
@@ -146,9 +146,9 @@ def moteur_de_jeu(liste_joueurs,regle):
 if __name__ == "__main__":
     liste_joueurs = []
     configuration(liste_joueurs)
-    charger_fichier_json()
+    charger_fichier_json('exemples/exemple_bibliothèque.json')
     print(liste_joueurs[0].getPseudo())
     regle = str(input("Saississez la règle (strict ou moyenne): "))
-    while regle != "strict" and regle != "moyenne":
+    while regle.lower() != "strict" and regle.lower() != "moyenne":
         regle = str(input("Saisie incorrecte ! Veuillez ressaisir la règle correctement (strict ou moyenne): "))
     print(moteur_de_jeu(liste_joueurs,regle))
