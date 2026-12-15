@@ -190,6 +190,18 @@ def calcul_moyenne(liste_votes):
             index = int(((nb_vote-1)/2 + (nb_vote+1)/2)/ 2)
             return int(liste_votes[index])
 
+def enregistrer_partie():
+    """
+    @brief Enregistre la partie de planning poker.
+
+    Potentiel description supplémentaire.
+
+    @param parametre: Potentiel paramètre de la fonction.
+
+    @return: Potentiel retour
+    """
+    print("à faire")
+
 def moteur_de_jeu(liste_joueurs,regle):
     """
     @brief Fonction qui gère la partie.
