@@ -164,6 +164,16 @@ def validation_vote(liste_votes,regle,tour):
                 return resultat
                 
 def calcul_moyenne(liste_votes):
+    """
+    @brief Calcul la moyenne des votes.
+
+    Si la moyenne obtenu est parmi les cartes, ça retourne cette moyenne directement.
+    Sinon on calcule la médiane.
+
+    @param liste_votes: La liste des votes des joueurs de la partie en cours.
+
+    @return: Retourne le résultat après le calcul de la moyenne ou de la médiane.
+    """
     nb_vote = len(liste_votes)
     resultat = 0
     for i in range (nb_vote):
@@ -196,11 +206,12 @@ def moteur_de_jeu(liste_joueurs,regle):
         regle = "moyenne"
     return resultat
 
+#Code principal
 if __name__ == "__main__":
     liste_joueurs = []
     configuration(liste_joueurs)
-    charger_fichier_json('../exemples/exemple_bibliothèque.json')
-    print(liste_joueurs[0].getPseudo())
+    #charger_fichier_json('../exemples/exemple_bibliothèque.json') # à enlever pour le rendu final
+    #print(liste_joueurs[0].getPseudo()) # à enlever pour le rendu final
     regle = str(input("Saississez la règle (strict ou moyenne): "))
     while regle.lower() != "strict" and regle.lower() != "moyenne":
         regle = str(input("Saisie incorrecte ! Veuillez ressaisir la règle correctement (strict ou moyenne): "))
