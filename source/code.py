@@ -122,6 +122,11 @@ def recup_vote(liste_joueurs,liste_votes):
     return liste_votes
 
 def revelation_vote(liste_votes):
+    """
+    @brief Révèle les votes des joueurs.
+
+    @param liste_votes: La liste des votes des joueurs de la partie en cours.
+    """
     print("Revelation des votes: ")
     for resultat in liste_votes:
         print(resultat)
@@ -183,7 +188,7 @@ def moteur_de_jeu(liste_joueurs,regle):
 if __name__ == "__main__":
     liste_joueurs = []
     configuration(liste_joueurs)
-    charger_fichier_json('exemples/exemple_bibliothèque.json')
+    charger_fichier_json('../exemples/exemple_bibliothèque.json')
     print(liste_joueurs[0].getPseudo())
     regle = str(input("Saississez la règle (strict ou moyenne): "))
     while regle.lower() != "strict" and regle.lower() != "moyenne":
