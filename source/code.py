@@ -131,9 +131,20 @@ def revelation_vote(liste_votes):
     for resultat in liste_votes:
         print(resultat)
     print("Fin de la revelation des votes")
-    
-# retourne un entier : -1 si on revote, x si on a une valeur retenue où x est la valeur retenue
+
+#Si ajout du cas du café, penser à modifier la doc de la fonction !
 def validation_vote(liste_votes,regle,tour):
+    """
+    @brief Valide le résultat des votes selon la règle choisie et le numéro du tour.
+
+    Selon la règle choisi et le nombre de tour, le programme choisi le bon cas.
+
+    @param liste_votes: La liste des votes des joueurs de la partie en cours.
+    @param regle: La règle choisie pour le premier tour.
+    @param tour: Le numéro du tour actuel.
+
+    @return: Retourne un entier : -1 si on revote, x si on a une valeur retenue où x est la valeur retenue.
+    """
     match regle:
         case "strict":
             compareVote = liste_votes[0]
