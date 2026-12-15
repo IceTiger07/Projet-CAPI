@@ -191,6 +191,16 @@ def calcul_moyenne(liste_votes):
             return int(liste_votes[index])
 
 def moteur_de_jeu(liste_joueurs,regle):
+    """
+    @brief Fonction qui gère la partie.
+
+    Appel les fonctions correspondantes à tour de rôle selon le déroulé d'un planning poker.
+
+    @param liste_joueurs: La liste des joueurs de la partie en cours.
+    @param regle: La règle choisie pour le premier tour.
+
+    @return: Retourne le résultat final.
+    """
     resultat = 0
     liste_votes = []
     for i in range(1,3):
