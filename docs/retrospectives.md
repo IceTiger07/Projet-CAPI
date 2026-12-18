@@ -36,9 +36,11 @@ Chacun écrit **seul 1 idée par colonne**, puis mise en commun.
 
 | US | Estimation (points) | Temps réel passé | Commentaire |
 |---|---|---|---|
-| | | | |
+| US-01 | 2 | 2 minutes | Facile à implémenter |
+| US-02 | 3 | 15 minutes | Cela à demander plus de réflexion et de temps pour implémenter cette US |
+| US-04 | 8 | 5 minutes | C'était plus facile à implémenter que prévu |
 
-Conclusion sur l'estimation en difficulté (2 lignes) :
+Conclusion sur l'estimation en difficulté (2 lignes) : Les estimations de difficulté sont globalement bien estimé. Sur deux US ci-dessus, on a sous-estimé pour l'un et sur-estimé pour l'autre.
 
 ### 2. Une pratique
 
