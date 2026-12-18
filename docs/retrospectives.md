@@ -7,11 +7,11 @@
 | US prévues | US terminées | Points prévus | Points réalisés (vélocité) |
 |---|---|---|---|
 | | US-01 
-US-02 
-US-03 
-US-04 
-US-05 
-US-06| | |
+    US-02 
+    US-03 
+    US-04 
+    US-05 
+    US-06| | |
 
 ### Start / Stop / Continue
 
