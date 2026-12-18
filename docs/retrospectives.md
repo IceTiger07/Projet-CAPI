@@ -18,7 +18,7 @@ Chacun écrit **seul 1 idée par colonne**, puis mise en commun.
 
 | Start (commencer à faire) | Stop (arrêter de faire) | Continue (continuer à faire) |
 |---|---|---|
-| | | |
+| La documentation Doxygen | Les tests unitaires | Les deux pipelines de Doxygen et des tests unitaires et le code du moteur du jeu.  |
 
 ### Actions pour le sprint suivant (2 maximum)
 
