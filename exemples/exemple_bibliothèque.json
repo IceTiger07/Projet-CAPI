@@ -3,8 +3,7 @@
  "fonctionnalites": [
   {
    "id": "F1",
-   "titre": "Rechercher un livre par titre",
-   "estimation": 2
+   "titre": "Rechercher un livre par titre"
   },
   {
    "id": "F2",
