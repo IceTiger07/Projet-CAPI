@@ -46,7 +46,7 @@ Conclusion sur l'estimation en difficulté (2 lignes) : Les estimations de diffi
 Parmi la programmation par paires, les tests écrits avant le code, l'intégration continue et la revue croisée : **laquelle vous a été la plus utile, laquelle vous a le plus gênés ?** Pourquoi, avec un exemple précis de votre projet (3 lignes) :
 
 La plus utile est les tests écrits avant le code car ça nous a permis de bien cadrer la façon qu'on développe les fonctions nécessaires afin de ne pas partir dans tous les sens notamment pour coder la validation des votes, on sait ce que doit produire la fonction en sortie.
-La plus gênés est la programmation par paires car à cause des blocages, c'était impossible à le faire à distance.
+Le plus gênés est la programmation par paires car à cause des blocages, c'était impossible à le faire à distance.
 
 ### 3. L'IA
 
