@@ -50,5 +50,6 @@ Le plus gênés est la programmation par paires car à cause des blocages, c'ét
 
 ### 3. L'IA
 
-Utilisation de l'IA pour comprendre comment fonctionne le JSON avec python.
-
+- Tâches où elle a fait gagner du temps : comprendre comment fonctionne le JSON avec python.
+- Nombre de propositions rejetées ou corrigées : 1
+- Ce que nous ferions différemment : Faire des recherches poussées sur des sites spécialisés, la doc en ligne ou les forums.
