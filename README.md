@@ -8,7 +8,7 @@ Installation :
 - (à compléter ou supprimer)
 
 Utilisation :
-- Dans le terminal, utilisez la commande python code.py pour lancer le programme.
+- Dans le terminal, utilisez la commande `python code.py` pour lancer le programme.
 - On vous demandera le nombre de joueur.
 - Pour chaque joueur, entrer le pseudo.
 - Sélectionner la règle pour le premier tour (Attention de bien écrire correctement la règle lettre pour lettre).
