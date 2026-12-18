@@ -24,8 +24,8 @@ Chacun écrit **seul 1 idée par colonne**, puis mise en commun.
 
 | # | Action concrète et vérifiable | Comment saura-t-on qu'elle a été faite ? |
 |---|---|---|
-| 1 | | |
-| 2 | | |
+| 1 | Ajout de la fonctionnalité de US-06 | Une ou plusieurs fonctions apparaîtrons dans le code source. |
+| 2 | Finition de la documentation | Les fonctions sans documentation auront de la documentation. |
 
 ---
 
