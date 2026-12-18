@@ -6,7 +6,7 @@
 
 | US prévues | US terminées | Points prévus | Points réalisés (vélocité) |
 |---|---|---|---|
-| US-06 | US-01 | | |
+| US-06 | US-01 | 26 | 18 |
 | | US-02 | | |
 | | US-03 | | |
 | | US-04 | | |
