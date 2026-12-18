@@ -50,5 +50,5 @@ Le plus gênés est la programmation par paires car à cause des blocages, c'ét
 
 ### 3. L'IA
 
-Aucun usage de l'IA durant le projet.
+Utilisation de l'IA pour comprendre comment fonctionne le JSON avec python.
 
