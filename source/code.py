@@ -90,6 +90,7 @@ def vote_cache(liste_joueurs):
     @param liste_joueurs: La liste des joueurs de la partie en cours.
     """
     for joueur in liste_joueurs:
+        print("Liste des cartes disponibles : " + str(liste_cartes))
         messageSaisi = "Joueur " + joueur.getPseudo() + ", saississez votre vote : "
         saisirVote = str(input(messageSaisi))
         joueur.setVote(saisirVote)
@@ -147,7 +148,7 @@ def validation_vote(liste_votes,regle,tour):
     @return: Retourne un entier : -1 si on revote, -2 si tous les votes sont "café", x si on a une valeur retenue où x est la valeur retenue.
     """
     café = True
-    for i in range (0, len(liste_votes)-1):
+    for i in range (0, len(liste_votes)):
         if  liste_votes[i] != "café":
             café = False
     if café:
@@ -156,14 +157,14 @@ def validation_vote(liste_votes,regle,tour):
     match regle:
         case "strict":
             compareVote = liste_votes[0]
-            for i in range (0, len(liste_votes)-1):
+            for i in range (0, len(liste_votes)):
                 if compareVote != liste_votes[i]:
                     return -1
             return int(compareVote)
         case "moyenne":
             if tour == 1:
                 compareVote = liste_votes[0]
-                for i in range (0, len(liste_votes)-1):
+                for i in range (0, len(liste_votes)):
                     if compareVote != liste_votes[i]:
                         return -1
                 return int(compareVote)
@@ -184,11 +185,13 @@ def calcul_moyenne(liste_votes):
     """
     nb_vote = len(liste_votes)
     resultat = 0
-    for i in range (nb_vote):
+    for i in range (0,nb_vote):
         resultat += int(liste_votes[i])
-    resultat = resultat/nb_vote
+    resultat = int(resultat/nb_vote)
     if str(resultat) in liste_cartes:
+        
         return resultat
+
     else :
         liste_votes.sort()
         if nb_vote%2 == 1:
@@ -208,8 +211,8 @@ def enregistrer_partie(chemin_fichier, contenu):
     @param contenu: Le contenu à enregistrer.
     """
     with open(chemin_fichier, 'w', encoding='utf-8') as exemple:
-            json.dump(contenu, exemple, indent=4)
-    print("Tous les joueurs ont voté 'café'. La partie a été enregistrée. ")
+        json.dump(contenu, exemple, ensure_ascii=False, indent=1)
+    print("La partie a été enregistrée. ")
     
 
 def moteur_de_jeu(liste_joueurs,regle):
@@ -222,27 +225,35 @@ def moteur_de_jeu(liste_joueurs,regle):
     @param regle: La règle choisie pour le premier tour.
 
     """
-    fichier = input("Saississez le nom du fichier json à charger (exemple : ../exemples/exemple_bibliothèque.json): ")
+    fichier = input("Saississez le chemin du fichier json à charger (exemple : exemples/exemple_bibliothèque.json): ")
     resultat = 0
     liste_votes = []
     contenu = charger_fichier_json(fichier)
+    café = False
     for ligne in contenu["fonctionnalites"]:
-        print("vote pour la fonctionnalité " + ligne["titre"])
-        votevalidé = False
-        i = 0
-        while not votevalidé :
-            i += 1
-            vote_cache(liste_joueurs)
-            recup_vote(liste_joueurs,liste_votes)
-            revelation_vote(liste_votes)
-            resultat = validation_vote(liste_votes,regle,i)
-            if resultat == -2:
-                enregistrer_partie(fichier, contenu)
-            elif resultat != -1:
-                print("Le résultat final est : " + resultat)
-                votevalidé = True
-                ajouter_estimation(contenu,resultat,ligne["id"])
-            reinit_vote(liste_joueurs,liste_votes)
+        if café:
+            break
+        if not "estimation" in ligne:
+            votevalidé = False
+            i = 0
+            print("vote pour la fonctionnalité " + ligne["titre"])
+            while not votevalidé : 
+                i += 1
+                vote_cache(liste_joueurs)
+                recup_vote(liste_joueurs,liste_votes)
+                revelation_vote(liste_votes)
+                resultat = validation_vote(liste_votes,regle,i)
+                if resultat == -2:
+                    café = True
+                    break
+                elif resultat != -1:
+                    print("Le résultat final est : " + str(resultat))
+                    votevalidé = True
+                    ajouter_estimation(contenu,resultat,ligne["id"])
+                elif resultat == -1:
+                    print("Nous allons revoter pour la fonctionnalité " + ligne["titre"])
+                reinit_vote(liste_joueurs,liste_votes)
+    enregistrer_partie(fichier, contenu)
 
 def ajouter_estimation(contenu, resultat, id):
     """
@@ -254,7 +265,7 @@ def ajouter_estimation(contenu, resultat, id):
     """
     for fonctionnalite in contenu["fonctionnalites"]:
         if fonctionnalite["id"] == id:
-            contenu["estimation"] = resultat
+            fonctionnalite["estimation"] = resultat
 
 #Code principal
 if __name__ == "__main__":
