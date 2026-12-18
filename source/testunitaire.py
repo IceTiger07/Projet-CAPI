@@ -64,13 +64,3 @@ def test_CA_03_1_moyenne_unanimité_():
     result = validation_vote(liste_vote,regle,tour)    
     #assert
     assert result == 5
-
-def test():
-    test_CA_01_1_strict_revote()
-    test_CA_01_1_strict_validé()
-    test_CA_02_1_moyenne_validé_juste()
-    test_CA_02_1_moyenne_validé_medianne()
-    test_CA_03_1_moyenne_tour1()
-    test_CA_03_1_moyenne_unanimité_()
-
-test()

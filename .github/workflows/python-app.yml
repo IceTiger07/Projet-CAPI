@@ -26,6 +26,6 @@ jobs:
 
     - name: Run tests and generate HTML report
       run: |
-        pytest source/testunitaire.py
+        python -m pytest source/testunitaire.py
       env:
         CI: true

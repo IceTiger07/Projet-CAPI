@@ -13,3 +13,7 @@ Utilisation :
 - Pour chaque joueur, entrer le pseudo.
 - Sélectionner la règle pour le premier tour (Attention de bien écrire correctement la règle lettre pour lettre)
 - Enfin, le planning poker commence ! Suivez les étapes !
+
+Tests :
+- Depuis la racine du dépôt, installez pytest avec `python -m pip install pytest`.
+- Lancez les tests avec `python -m pytest source/testunitaire.py`.
