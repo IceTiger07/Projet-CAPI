@@ -1,5 +1,5 @@
 
-from code import validation_vote
+from source.code import validation_vote             
 
 
 def test_CA_01_1_strict_revote():
