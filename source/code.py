@@ -50,9 +50,11 @@ class Joueur:
         @param newVote: La nouvelle valeur du vote.
         """
         if newVote not in liste_cartes:
-            raise Exception("Vote invalide !")
+            print("Vote invalide ! Veuillez saisir un vote valide parmi les cartes disponibles.")
+            return False
         else :
             self.vote = newVote
+            return True
 
 
 def configuration(liste_joueurs):
@@ -70,15 +72,14 @@ def configuration(liste_joueurs):
 
 def charger_fichier_json(chemin_fichier):
     """
-    @brief Charge un fichier json mis en paramètre.
+    @brief Charge un fichier json mis en paramètre et le retourne.
 
     @param chemin_fichier: Le chemin du fichier json à charger.
     """
     with open(chemin_fichier, 'r', encoding='utf-8') as exemple:
         contenu = json.load(exemple)
-    for ligne in contenu["fonctionnalites"]:
-        if ligne["id"] == "F1":
-            print(ligne["titre"])
+    return contenu
+        
 
 def vote_cache(liste_joueurs):
     """
@@ -143,19 +144,26 @@ def validation_vote(liste_votes,regle,tour):
     @param regle: La règle choisie pour le premier tour.
     @param tour: Le numéro du tour actuel.
 
-    @return: Retourne un entier : -1 si on revote, x si on a une valeur retenue où x est la valeur retenue.
+    @return: Retourne un entier : -1 si on revote, -2 si tous les votes sont "café", x si on a une valeur retenue où x est la valeur retenue.
     """
+    café = True
+    for i in range (0, len(liste_votes)-1):
+        if  liste_votes[i] != "café":
+            café = False
+    if café:
+        return -2
+
     match regle:
         case "strict":
             compareVote = liste_votes[0]
-            for i in range (1, len(liste_votes)):
+            for i in range (0, len(liste_votes)-1):
                 if compareVote != liste_votes[i]:
                     return -1
             return int(compareVote)
         case "moyenne":
             if tour == 1:
                 compareVote = liste_votes[0]
-                for i in range (1, len(liste_votes)):
+                for i in range (0, len(liste_votes)-1):
                     if compareVote != liste_votes[i]:
                         return -1
                 return int(compareVote)
@@ -190,17 +198,19 @@ def calcul_moyenne(liste_votes):
             index = int(((nb_vote-1)/2 + (nb_vote+1)/2)/ 2)
             return int(liste_votes[index])
 
-def enregistrer_partie():
+def enregistrer_partie(chemin_fichier, contenu):
     """
     @brief Enregistre la partie de planning poker.
 
-    Potentiel description supplémentaire.
+    Enregistre le contenu du fichier json dans le fichier spécifié par le chemin.
 
-    @param parametre: Potentiel paramètre de la fonction.
-
-    @return: Potentiel retour
+    @param chemin_fichier: Le chemin du fichier dans lequel enregistrer la partie.
+    @param contenu: Le contenu à enregistrer.
     """
-    print("à faire")
+    with open(chemin_fichier, 'w', encoding='utf-8') as exemple:
+            json.dump(contenu, exemple, indent=4)
+    print("Tous les joueurs ont voté 'café'. La partie a été enregistrée. ")
+    
 
 def moteur_de_jeu(liste_joueurs,regle):
     """
@@ -211,22 +221,40 @@ def moteur_de_jeu(liste_joueurs,regle):
     @param liste_joueurs: La liste des joueurs de la partie en cours.
     @param regle: La règle choisie pour le premier tour.
 
-    @return: Retourne le résultat final.
     """
+    fichier = input("Saississez le nom du fichier json à charger (exemple : ../exemples/exemple_bibliothèque.json): ")
     resultat = 0
     liste_votes = []
-    for i in range(1,3):
-        vote_cache(liste_joueurs)
-        recup_vote(liste_joueurs,liste_votes)
-        revelation_vote(liste_votes)
-        resultat = validation_vote(liste_votes,regle,i)
-        if resultat != -1 and i == 1:
-            return resultat
-        elif i == 2:
-            break
-        reinit_vote(liste_joueurs,liste_votes)
-        regle = "moyenne"
-    return resultat
+    contenu = charger_fichier_json(fichier)
+    for ligne in contenu["fonctionnalites"]:
+        print("vote pour la fonctionnalité " + ligne["titre"])
+        votevalidé = False
+        i = 0
+        while not votevalidé :
+            i += 1
+            vote_cache(liste_joueurs)
+            recup_vote(liste_joueurs,liste_votes)
+            revelation_vote(liste_votes)
+            resultat = validation_vote(liste_votes,regle,i)
+            if resultat == -2:
+                enregistrer_partie(fichier, contenu)
+            elif resultat != -1:
+                print("Le résultat final est : " + resultat)
+                votevalidé = True
+                ajouter_estimation(contenu,resultat,ligne["id"])
+            reinit_vote(liste_joueurs,liste_votes)
+
+def ajouter_estimation(contenu, resultat, id):
+    """
+    @brief Ajoute l'estimation à la fonctionnalité correspondante.
+
+    @param contenu: Le contenu du fichier json chargé.
+    @param resultat: Le résultat final de la partie de planning poker.
+    @param id: L'identifiant de la fonctionnalité à laquelle ajouter l'estimation.
+    """
+    for fonctionnalite in contenu["fonctionnalites"]:
+        if fonctionnalite["id"] == id:
+            contenu["estimation"] = resultat
 
 #Code principal
 if __name__ == "__main__":
@@ -235,6 +263,6 @@ if __name__ == "__main__":
     #charger_fichier_json('../exemples/exemple_bibliothèque.json') # à enlever pour le rendu final
     #print(liste_joueurs[0].getPseudo()) # à enlever pour le rendu final
     regle = str(input("Saississez la règle (strict ou moyenne): "))
-    while regle.lower() != "strict" and regle.lower() != "moyenne":
+    while regle.lower().strip() != "strict" and regle.lower().strip() != "moyenne":
         regle = str(input("Saisie incorrecte ! Veuillez ressaisir la règle correctement (strict ou moyenne): "))
     print(moteur_de_jeu(liste_joueurs,regle))
