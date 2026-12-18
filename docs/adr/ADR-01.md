@@ -3,7 +3,7 @@
 - **Date** : 18/12/2026
 - **Statut** : proposée
 - **Auteurs** : Tran David, Hollande Benjamin
-- **Liens** : <US, CA, lignes de la table de décision, issues, PR>
+- **Liens** : S1
 
 ## Contexte
 
