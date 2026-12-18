@@ -16,4 +16,4 @@ Utilisation :
 
 Tests :
 - Depuis la racine du dépôt, installez pytest avec `python -m pip install pytest`.
-- Lancez les tests avec `python -m pytest source/testunitaire.py`.
+- Lancez les tests avec `python -m pytest -v tests/testunitaire.py`.
