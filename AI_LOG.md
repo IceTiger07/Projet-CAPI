@@ -7,24 +7,24 @@
 
 | Outil | Modèle (si connu) | Mode (autocomplétion, chat, agent) |
 |---|---|---|
-| | | |
+| Claude | | Chat |
 
-Fichier d'instructions pour agent versionné (`CLAUDE.md`, `AGENTS.md`...) : <oui : chemin / non>
+Fichier d'instructions pour agent versionné (`CLAUDE.md`, `AGENTS.md`...) : non
 
 ## Entrées
 
-### AAAA-MM-JJ : <tâche en une ligne> (US-xx)
+### 2026-11-02 : explication de comment utiliser le JSON en python (US-xx)
 
-- **Demande (résumé fidèle)** : <ce que vous avez demandé, avec le contexte fourni : fichiers, tests...>
-- **Résultat** : <accepté tel quel / modifié / rejeté>
-- **Ce que nous avons vérifié** : <tests lancés, lecture ligne à ligne, essai manuel...>
+- **Demande (résumé fidèle)** : Nous avons demandé comment utiliser le JSON en python, comment ouvrit un fichier, enregistrr un fichier, itérer sur du JSON, modifier du JSON, ...
+- **Résultat** : accepté tel quel
+- **Ce que nous avons vérifié** : Tests manuel sur notre backlog JSON des différentes syntaxes données par l'ia
 - **Ce que nous avons changé ou rejeté, et pourquoi** :
 
-### AAAA-MM-JJ : ...
+### 2026-12-19 : ...
 
 ## Bilan (à compléter en séance 4, 3 lignes)
 
-- Nombre d'entrées et de propositions rejetées ou corrigées :
-- Tâches où l'IA a fait gagner du temps :
-- Tâches où l'IA a fait perdre du temps :
+- Nombre d'entrées et de propositions rejetées ou corrigées : 1
+- Tâches où l'IA a fait gagner du temps : Les parties du codes où l'on devaient intéragir avec du JSON (charger backlog, exporter backlog, ...)
+- Tâches où l'IA a fait perdre du temps : je ne pense pas que l'ia nous a fait perdre du temps 
 
