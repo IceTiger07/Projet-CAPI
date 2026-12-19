@@ -15,7 +15,7 @@ Fichier d'instructions pour agent versionné (`CLAUDE.md`, `AGENTS.md`...) : non
 
 ### 2026-11-02 : explication de comment utiliser le JSON en python (US-xx)
 
-- **Demande (résumé fidèle)** : Nous avons demandé comment utiliser le JSON en python, comment ouvrit un fichier, enregistrr un fichier, itérer sur du JSON, modifier du JSON, ...
+- **Demande (résumé fidèle)** : Nous avons demandé comment utiliser le JSON en python, comment ouvrir un fichier, enregister un fichier, itérer sur du JSON, modifier du JSON, ...
 - **Résultat** : accepté tel quel
 - **Ce que nous avons vérifié** : Tests manuel sur notre backlog JSON des différentes syntaxes données par l'ia
 - **Ce que nous avons changé ou rejeté, et pourquoi** :
