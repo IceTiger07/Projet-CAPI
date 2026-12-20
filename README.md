@@ -5,7 +5,7 @@ Prérequis :
 - Python 3.15+
 
 Installation :
-- (à compléter ou supprimer)
+- Depuis la racine du dépôt, installez pytest avec `python -m pip install pytest`.
 
 Utilisation :
 - Dans le terminal, utilisez la commande `python code.py` pour lancer le programme.
@@ -24,5 +24,4 @@ Format des fichiers JSON :
   Si une fonctionnalité à déjà était estimé on a un champs estimation supplémentaires  "estimation"
 
 Tests :
-- Depuis la racine du dépôt, installez pytest avec `python -m pip install pytest`.
 - Lancez les tests avec `python -m pytest -v tests/testunitaire.py`.
