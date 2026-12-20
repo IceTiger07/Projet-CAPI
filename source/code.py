@@ -67,7 +67,7 @@ def configuration(liste_joueurs):
     """
     nombre_joueurs = int(input("Saisir le nombre de joueur : "))
     for i in range(nombre_joueurs):
-        saisirPseudo = input("Saisissez votre pseudo : ")
+        saisirPseudo = input("Saisissez votre pseudo joueur " + str(i+1) + " : ")
         liste_joueurs.append(Joueur(saisirPseudo," "))
 
 def charger_fichier_json(chemin_fichier):
@@ -231,6 +231,11 @@ def moteur_de_jeu(liste_joueurs,regle):
     resultat = 0
     liste_votes = []
     contenu = charger_fichier_json(fichier)
+    if "regle" in contenu:
+        print("La règle choisie pour cette partie déjà commencée est : " + contenu["regle"])
+        regle = contenu["regle"]
+    else:
+        ajouter_regle(contenu, regle)
     café = False
     for ligne in contenu["fonctionnalites"]:
         if café:
@@ -238,7 +243,7 @@ def moteur_de_jeu(liste_joueurs,regle):
         if not "estimation" in ligne:
             votevalidé = False
             i = 0
-            print("vote pour la fonctionnalité " + ligne["titre"])
+            print("Vote pour la fonctionnalité " + ligne["titre"])
             while not votevalidé : 
                 i += 1
                 vote_cache(liste_joueurs)

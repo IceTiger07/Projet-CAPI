@@ -14,5 +14,6 @@
    "id": "F3",
    "titre": "Recevoir un rappel avant la date de retour"
   }
- ]
+ ],
+ "regle": "strict"
 }

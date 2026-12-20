@@ -16,5 +16,6 @@
    "titre": "Recevoir un rappel avant la date de retour",
    "estimation": 3
   }
- ]
+ ],
+ "regle": "strict"
 }
