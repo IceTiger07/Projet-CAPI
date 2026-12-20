@@ -267,6 +267,15 @@ def ajouter_estimation(contenu, resultat, id):
         if fonctionnalite["id"] == id:
             fonctionnalite["estimation"] = resultat
 
+def ajouter_regle(contenu, regle):
+    """
+    @brief Ajoute la règle choisie dans le backlog.
+
+    @param contenu: Le contenu du fichier json chargé.
+    @param regle: La règle choisie pour la partie.
+    """
+    contenu["regle"] = regle
+
 #Code principal
 if __name__ == "__main__":
     liste_joueurs = []
