@@ -2,7 +2,7 @@
 @file
 @brief Code source du projet CAPI.
 
-Code source permettant de générer des paries de poker planning.
+Code source permettant de générer des parties de poker planning.
 """
 import json
 
@@ -271,8 +271,6 @@ def ajouter_estimation(contenu, resultat, id):
 if __name__ == "__main__":
     liste_joueurs = []
     configuration(liste_joueurs)
-    #charger_fichier_json('../exemples/exemple_bibliothèque.json') # à enlever pour le rendu final
-    #print(liste_joueurs[0].getPseudo()) # à enlever pour le rendu final
     regle = str(input("Saississez la règle (strict ou moyenne): "))
     while regle.lower().strip() != "strict" and regle.lower().strip() != "moyenne":
         regle = str(input("Saisie incorrecte ! Veuillez ressaisir la règle correctement (strict ou moyenne): "))
