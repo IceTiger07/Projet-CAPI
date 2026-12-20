@@ -91,9 +91,11 @@ def vote_cache(liste_joueurs):
     """
     for joueur in liste_joueurs:
         print("Liste des cartes disponibles : " + str(liste_cartes))
-        messageSaisi = "Joueur " + joueur.getPseudo() + ", saississez votre vote : "
-        saisirVote = str(input(messageSaisi))
-        joueur.setVote(saisirVote)
+        vote_valide = False
+        while not vote_valide:
+            messageSaisi = "Joueur " + joueur.getPseudo() + ", saississez votre vote : "
+            saisirVote = str(input(messageSaisi))
+            vote_valide = joueur.setVote(saisirVote)
 
 def reinit_vote(liste_joueurs,liste_votes):
     """
